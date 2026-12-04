@@ -65,12 +65,12 @@ public class ModConfig {
 
     private void sanitize() {
         if (hand == null) hand = HandMode.EITHER;
-        maxHeight = clamp(maxHeight, 1.0, 20.0);
-        boostStrength = clamp(boostStrength, 0.01, 1.0);
+        maxHeight = clamp(maxHeight, 1.0, 256.0);
+        boostStrength = clamp(boostStrength, 0.01, 50.0);
         intervalTicks = (int) clamp(intervalTicks, 1, 40);
-        maxSpeed = clamp(maxSpeed, 0.5, 5.0);
+        maxSpeed = clamp(maxSpeed, 0.5, 100.0);
         steering = clamp(steering, 0.0, 1.0);
-        lift = clamp(lift, 0.0, 0.2);
+        lift = clamp(lift, 0.0, 5.0);
         soundVolume = clamp(soundVolume, 0.0, 1.0);
     }
 

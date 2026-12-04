@@ -42,12 +42,12 @@ public class ConfigScreen extends Screen {
         addRenderableWidget(toggle(left, y + STEP * 6, "Sound", () -> c.sound, v -> c.sound = v));
 
         // Right column: sliders
-        addRenderableWidget(new Slider(right, y, "Max height", 1, 20, c.maxHeight, "%.1f blocks", v -> c.maxHeight = v));
-        addRenderableWidget(new Slider(right, y + STEP, "Boost strength", 0.02, 0.6, c.boostStrength, "%.2f", v -> c.boostStrength = v));
+        addRenderableWidget(new Slider(right, y, "Max height", 1, 256, c.maxHeight, "%.1f blocks", v -> c.maxHeight = v));
+        addRenderableWidget(new Slider(right, y + STEP, "Boost strength", 0.02, 50, c.boostStrength, "%.2f", v -> c.boostStrength = v));
         addRenderableWidget(new Slider(right, y + STEP * 2, "Pulse interval", 1, 20, c.intervalTicks, "%.0f ticks", v -> c.intervalTicks = (int) Math.round(v)));
-        addRenderableWidget(new Slider(right, y + STEP * 3, "Max speed", 0.5, 4.0, c.maxSpeed, "%.2f b/t", v -> c.maxSpeed = v));
+        addRenderableWidget(new Slider(right, y + STEP * 3, "Max speed", 0.5, 100, c.maxSpeed, "%.2f b/t", v -> c.maxSpeed = v));
         addRenderableWidget(new Slider(right, y + STEP * 4, "Steering", 0, 1, c.steering, "%.2f", v -> c.steering = v));
-        addRenderableWidget(new Slider(right, y + STEP * 5, "Lift", 0, 0.1, c.lift, "%.3f", v -> c.lift = v));
+        addRenderableWidget(new Slider(right, y + STEP * 5, "Lift", 0, 5, c.lift, "%.3f", v -> c.lift = v));
         addRenderableWidget(new Slider(right, y + STEP * 6, "Sound volume", 0, 1, c.soundVolume, "%.2f", v -> c.soundVolume = v));
 
         int bottom = this.height - 28;
@@ -105,7 +105,7 @@ public class ConfigScreen extends Screen {
         private final DoubleConsumer setter;
 
         Slider(int x, int y, String label, double min, double max, double current, String format, DoubleConsumer setter) {
-            super(x, y, COL_W, 20, Component.empty(), (current - min) / (max - min));
+            super(x, y, COL_W, 20, Component.empty(), Math.cbrt(Math.max(0.0, Math.min(1.0, (current - min) / (max - min)))));
             this.label = label;
             this.min = min;
             this.max = max;
@@ -115,7 +115,7 @@ public class ConfigScreen extends Screen {
         }
 
         private double actual() {
-            return min + (max - min) * this.value;
+            return min + (max - min) * this.value * this.value * this.value;
         }
 
         @Override
