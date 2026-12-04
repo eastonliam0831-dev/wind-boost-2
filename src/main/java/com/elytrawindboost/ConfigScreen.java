@@ -29,7 +29,8 @@ public class ConfigScreen extends Screen {
         int right = this.width / 2 + GAP / 2;
         int y = 34;
 
-        addRenderableWidget(new StringWidget(this.width / 2 - 100, 14, 200, 9, this.title, this.font).alignCenter());
+        int titleW = this.font.width(this.title);
+        addRenderableWidget(new StringWidget(this.width / 2 - titleW / 2, 14, titleW, 9, this.title, this.font));
 
         // Left column: toggles
         addRenderableWidget(toggle(left, y, "Mod enabled", () -> c.enabled, v -> c.enabled = v));
@@ -61,7 +62,7 @@ public class ConfigScreen extends Screen {
     @Override
     public void onClose() {
         ModConfig.save();
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 
     // ---- widget helpers ----
