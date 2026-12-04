@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "elytrawindboost",
+  "version": "${version}",
+  "name": "Elytra Wind Boost",
+  "description": "Hold a wind charge while elytra flying near the ground to get steerable boosts, no fireworks needed. Client side, configurable in Mod Menu.",
+  "authors": ["EpicTurtle2668"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.elytrawindboost.ElytraWindBoostClient"],
+    "modmenu": ["com.elytrawindboost.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
