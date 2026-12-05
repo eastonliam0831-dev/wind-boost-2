@@ -1,19 +1,23 @@
-# Elytra Wind Boost
+# WildNature Ultimate
 
-Client-side Fabric mod for Minecraft Java 26.3 (Mod Menu compatible).
+Client-side Fabric mod for Minecraft Java 26.3 (Java 25, Fabric Loader 0.19.5+, Fabric API 0.169.0+26.3).
+Mod Menu opens the config screen. Nothing is required on the server.
 
-While gliding with an elytra, hold a wind charge and fly close to the ground (or water) and you get repeated
-boost pulses, no fireworks needed. Pulses push along a blend of your current heading and where you are
-looking, so you can turn and go anywhere.
+## What is implemented (every setting maps to a working feature)
+- **Leaves and trees**: extra falling leaves from real leaf undersides with per-species and per-season colors, wind drift, storm boost, rain drips.
+- **Flowers and plants**: pollen over real flowers and in forests/plains, drifting dandelion seeds.
+- **Water**: expanding rain and ambient ripples, shoreline foam (ocean, beach, river), surface bubbles, underwater bubbles and floating motes, waterfall mist at the base of falling water.
+- **Forest atmosphere**: ambient firefly glow at night, sunlight dust motes under canopies, swamp spores.
+- **Biomes and weather**: mountain/high-altitude wind streaks, desert and badlands dust, wind that strengthens in rain and thunderstorms, extra snowfall.
+- **Ambient sounds**: bees at flowers, night frogs in swamps, tropical birds in jungles (vanilla sound events only).
+- **Seasons**: automatic by real date or fixed; changes leaf palettes, pollen, leaf rate and winter snowfall.
+- **Critter expansion** (20 species, tiny creatures only): simulated on the client and drawn with particles, so no entities are registered and Cosy Critters content is never touched. Per-species enable, max count, speed and day/night mode.
+- **Presets** (8), **Performance** controls (particle multiplier, per-tick cap, update interval, respects vanilla "Minimal" particles).
 
-Everything is configurable from Mod Menu (or `config/elytrawindboost.json`): enable toggle, hand rule,
-max height above ground, boost strength, pulse interval, max speed, steering, lift, particles, sound.
-
-Note: the mod is client side, so the wind charge is not consumed. Don't right click while holding it, or you'll throw it.
+## Not implemented, and why
+These need rendering changes (mixins, shaders or a custom render pipeline) that this first version deliberately avoids:
+leaf/grass sway animation, new leaf/grass/flower textures, water recoloring and reflections, custom fog, tree shadow quality, custom ambient audio files (crickets etc. need shipped .ogg assets), real critter entities and models.
 
 ## Build
-```
-gradle wrapper --gradle-version 9.6.0   # first time only, if gradlew is missing
-./gradlew build
-```
-Jar: `build/libs/elytra-wind-boost-1.0.0.jar`. Needs JDK 25, Fabric Loader 0.19.5+, Fabric API.
+Push to GitHub; `.github/workflows/build.yml` builds with Gradle 9.6.0 on Java 25 and uploads the jar.
+Locally: install Gradle 9.6.0 (or generate a wrapper with `gradle wrapper`) and run `gradle build`.

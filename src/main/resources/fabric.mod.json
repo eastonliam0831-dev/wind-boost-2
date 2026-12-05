@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "elytrawindboost",
+  "id": "wildnature",
   "version": "${version}",
-  "name": "Elytra Wind Boost",
-  "description": "Hold a wind charge while elytra flying near the ground to get steerable boosts, no fireworks needed. Client side, configurable in Mod Menu.",
-  "authors": ["EpicTurtle2668"],
+  "name": "WildNature Ultimate",
+  "description": "Client-side nature overhaul: falling leaves, pollen, living water effects, fireflies, seasons, ambient sounds and a small-critter expansion, all configurable through Mod Menu.",
+  "authors": ["WildNature contributors"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.elytrawindboost.ElytraWindBoostClient"],
-    "modmenu": ["com.elytrawindboost.ModMenuIntegration"]
+    "client": ["com.wildnature.WildNatureClient"],
+    "modmenu": ["com.wildnature.gui.WildNatureModMenu"]
   },
   "depends": {
     "fabricloader": ">=0.19.5",
@@ -18,6 +18,12 @@
     "fabric-api": "*"
   },
   "suggests": {
-    "modmenu": "*"
+    "modmenu": "*",
+    "cosycritters": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": ["client"]
+    }
   }
 }
